@@ -1,0 +1,399 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="ru"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Тест для подбора услуг — сертификат&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{font-family: Inter, "Segoe UI", Roboto, Arial; background:#f6f8fb; color:#17202a; margin:0; padding:20px;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.container{max-width:900px; margin:0 auto; background:#fff; border-radius:12px; padding:24px; box-shadow:0 6px 20px rgba(15,23,42,0.08);}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1{margin:0 0 8px; font-size:22px;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p.lead{margin:0 0 18px; color:#4b5563;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>fieldset{border:1px solid #e6eef8; padding:14px; margin-bottom:12px; border-radius:8px;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>legend{font-weight:600;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>label.option{display:block; margin:8px 0; cursor:pointer;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>input[type="text"], textarea{width:100%; padding:8px; border-radius:6px; border:1px solid #d1d9e6;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.row{display:flex; gap:12px;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.col{flex:1;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn{background:#0b69ff; color:#fff; padding:10px 14px; border-radius:8px; border:none; cursor:pointer; font-weight:600;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn.secondary{background:#e6eef8; color:#0b69ff;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.resultBox{background:#f0f7ff; padding:16px; border-radius:8px; margin-top:12px;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.small{font-size:13px; color:#475569;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>footer{margin-top:18px; font-size:12px; color:#6b7280;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.muted{color:#64748b;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.flex-between{display:flex; justify-content:space-between; align-items:center;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Подключаем jsPDF из CDN --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="flex-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1&gt;Тест: оценка состояния кожи&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="lead"&gt;Ответьте на вопросы — в конце получите персональный сертификат на услугу.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="text-align:right;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;small class="muted"&gt;Клиника / Врач (необязательно)&lt;/small&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input id="clinicName" placeholder="Название клиники или врача" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;form id="skinTestForm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Блок A --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;fieldset&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;legend&gt;Блок A — Внешние признаки (1–5)&lt;/legend&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;1. Какой у вас овал лица сейчас?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q1" value="contour_good"&gt; Чёткий, контур сохранён&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q1" value="contour_sagging"&gt; Овал слегка «пополз», есть брыли/второй подбородок&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q1" value="contour_tired"&gt; Овал в целом есть, но черты «опущены», лицо выглядит уставшим&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q1" value="contour_muscles"&gt; Чёткий, но при мимике мышцы сильно заметны&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;2. Текстура кожи (пощупайте):&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q2" value="texture_dry"&gt; Тонкая, сухая, шелушение&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q2" value="texture_soft"&gt; Мягкая, пастозная, ощущается «толстая» подкожная прослойка&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q2" value="texture_rough"&gt; Шероховатая/тусклая, потеря сияния&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q2" value="texture_thick"&gt; Плотная, поры выражены, «грубая» кожа&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;3. Какие морщины/складки доминируют?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q3" value="wrinkles_fine"&gt; Много мелких сеточек (вокруг глаз, губ)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q3" value="wrinkles_deep"&gt; Глубокие носогубные складки, провисание&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q3" value="wrinkles_crease"&gt; Общая «помятость» кожи, слабые, но широкие заломы&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q3" value="wrinkles_mimic"&gt; Глубокие мимические борозды (лоб, межбровье)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;4. Есть ли выраженные утренние отёки?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q4" value="edema_yes"&gt; Да — почти каждое утро&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q4" value="edema_sometimes"&gt; Иногда (после соли/алкоголя или недосыпа)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q4" value="edema_no"&gt; Редко/нет&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;5. Есть ли явная потеря объёма в скуловой зоне?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q5" value="cheeks_loss"&gt; Да, впадины в скулах&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q5" value="cheeks_round"&gt; Нет, лицо стало округлым/«раздутым»&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q5" value="cheeks_no"&gt; Нет существенных изменений&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/fieldset&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Блок B --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;fieldset&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;legend&gt;Блок B — Самочувствие и внутреннее состояние (6–7)&lt;/legend&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;6. Как вы спите и как это влияет на лицо?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q6" value="sleep_side"&gt; Сплю на боку/животе — часто утренние заломы/отёки&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q6" value="sleep_back"&gt; Сплю на спине — отёки редко&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q6" value="sleep_bad"&gt; Часто мало сна/стресс — лицо выглядит уставшим&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;7. Есть ли хронические проблемы с жидкостью (задержка, отеки в теле, варьирование веса)?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q7" value="fluid_yes"&gt; Да — регулярные отёки&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q7" value="fluid_sometimes"&gt; Иногда&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q7" value="fluid_no"&gt; Нет&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/fieldset&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Блок C --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;fieldset&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;legend&gt;Блок C — Поведение кожи / реакции (8–9)&lt;/legend&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;8. Как кожа реагирует на косметику/климат?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q8" value="reacts_irrit"&gt; Легко раздражается, краснеет&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q8" value="reacts_normal"&gt; Нормально, но иногда бывает раздражение&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q8" value="reacts_good"&gt; Все хорошо&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;9. Как кожа ведёт себя после солнца/загара?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q9" value="sun_pigment"&gt; Быстро появляется пигментация, сухость&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q9" value="sun_oily"&gt; Увеличивается отёчность/жирность&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q9" value="sun_dull"&gt; Появляется тусклость и неровный тон&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/fieldset&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Блок D --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;fieldset&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;legend&gt;Блок D — История процедур и приоритеты пациента (10–12)&lt;/legend&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;10. Какие процедуры уже делали за последний год?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;textarea id="q10" rows="2" placeholder="Например: ботокс, филлеры, пилинг или 'ничего'"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;11. Что вас беспокоит больше всего (главная жалоба)?&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q11" value="complaint_wrinkles"&gt; Мелкие морщины / сухость&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q11" value="complaint_edema"&gt; Отёки / «плывущий» овал&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q11" value="complaint_dull"&gt; Тусклый, уставший вид&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="option"&gt;&lt;input type="radio" name="q11" value="complaint_mimic"&gt; Сильная мимика / глубокие складки&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;strong&gt;12. Пожелания / ожидания от процедур&lt;/strong&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;textarea id="q12" rows="2" placeholder="Например: улучшить тон кожи, убрать отёки, подтянуть овал"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/fieldset&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="row" style="margin-top:12px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="patientName" type="text" placeholder="Имя пациента (для сертификата)" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="col" style="max-width:220px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" class="btn" id="submitBtn"&gt;Получить результат и сертификат&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/form&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="resultArea" style="display:none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="resultBox"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 id="resultTitle"&gt;Рекомендованная услуга&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="resultText" class="small"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top:10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="downloadCert" class="btn"&gt;Скачать сертификат (PDF)&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="printCert" class="btn secondary" style="margin-left:8px;"&gt;Печать&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="small"&gt;Поддерживаемые поля для клиники/врача и комментариев — можно редактировать.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">(function(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const { jsPDF } = window.jspdf;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function collectAnswers(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const form = document.getElementById('skinTestForm');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const data = {};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const inputs = form.querySelectorAll('input[type="radio"]');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>inputs.forEach(i =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(i.checked) data[i.name] = i.value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.q10 = document.getElementById('q10').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.q12 = document.getElementById('q12').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.name = document.getElementById('patientName').value.trim() || "Пациент";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data.clinic = document.getElementById('clinicName').value.trim() || "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return data;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Весовая логика: каждый ответ даёт очки в одну или несколько категорий</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const categories = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"lift_contour": {title:"Подтяжка / улучшение овала", desc:"Рекомендованы процедуры для восстановления контура лица и объёма (контурные филлеры, лифтинговые процедуры, ревитализация)."},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"drainage_edema": {title:"Дренаж / уменьшение отёков", desc:"Рекомендованы лимфодренаж, биоревитализация и процедуры для уменьшения отёков и улучшения овала."},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"texture_tone": {title:"Тонизирующие / выравнивающие процедуры", desc:"Рекомендованы пилинги, уходы и процедуры для улучшения текстуры, сияния и тона кожи."},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"wrinkles_dynamic": {title:"Коррекция морщин / мимики", desc:"Рекомендованы инъекционные методики и процедурные подходы для коррекции мимических и глубоких морщин."},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>"sensitive_skin": {title:"Уход для чувствительной кожи", desc:"Рекомендованы щадящие процедуры, успокаивающие курсы и подбор косметики для сниж. раздражения."}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function score(data){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// подготовка счёта</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const score = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lift_contour:0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>drainage_edema:0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>texture_tone:0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>wrinkles_dynamic:0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sensitive_skin:0</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 1</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q1 === "contour_sagging") { score.lift_contour += 3; score.drainage_edema += 1; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q1 === "contour_tired") { score.lift_contour += 2; score.texture_tone += 1; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q1 === "contour_muscles") { score.wrinkles_dynamic += 3; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q1 === "contour_good") { score.texture_tone += 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 2</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q2 === "texture_dry") { score.texture_tone += 2; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q2 === "texture_soft") { score.drainage_edema += 2; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q2 === "texture_rough") { score.texture_tone += 3; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q2 === "texture_thick") { score.texture_tone += 2; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 3</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q3 === "wrinkles_fine") { score.wrinkles_dynamic += 2; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q3 === "wrinkles_deep") { score.wrinkles_dynamic += 3; score.lift_contour += 1; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q3 === "wrinkles_crease") { score.texture_tone += 1; score.lift_contour += 1; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q3 === "wrinkles_mimic") { score.wrinkles_dynamic += 3; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 4</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q4 === "edema_yes") { score.drainage_edema += 3; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q4 === "edema_sometimes") { score.drainage_edema += 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 5</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q5 === "cheeks_loss") { score.lift_contour += 3; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q5 === "cheeks_round") { score.drainage_edema += 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 6</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q6 === "sleep_side") { score.drainage_edema += 2; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q6 === "sleep_bad") { score.texture_tone += 2; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 7</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q7 === "fluid_yes") { score.drainage_edema += 3; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q7 === "fluid_sometimes") { score.drainage_edema += 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 8</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q8 === "reacts_irrit") { score.sensitive_skin += 3; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q8 === "reacts_normal") { score.sensitive_skin += 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 9</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q9 === "sun_pigment") { score.texture_tone += 2; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q9 === "sun_dull") { score.texture_tone += 2; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q9 === "sun_oily") { score.texture_tone += 1; score.drainage_edema += 1; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Вопрос 11 (главная жалоба)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q11 === "complaint_wrinkles") { score.wrinkles_dynamic += 3; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q11 === "complaint_edema") { score.drainage_edema += 3; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q11 === "complaint_dull") { score.texture_tone += 3; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(data.q11 === "complaint_mimic") { score.wrinkles_dynamic += 3; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Свободные тексты: если упоминаются слова, даём небольшие бонусы</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const free = (data.q10 + " " + data.q12).toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(/пилин|пилинг|сияни|тон|пигмент/.test(free)) score.texture_tone += 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(/лифт|контур|филлер|скулы|подтяг/.test(free)) score.lift_contour += 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(/отек|отёк|лимф|дренаж/.test(free)) score.drainage_edema += 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(/чувств|раздраж|аллерг/.test(free)) score.sensitive_skin += 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(/морщин|ботокс|мимик/.test(free)) score.wrinkles_dynamic += 1;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return score;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function pickTopCategory(score){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const entries = Object.entries(score);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>entries.sort((a,b)=&gt; b[1]-a[1]);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const top = entries[0];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// если топ очень слабый (все нули), вернуть общий уход</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(top[1] === 0){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return {key:"texture_tone", title:"Общий уход и диагностика", desc:"Рекомендована консультация и базовый курс ухода/диагностика состояния кожи."};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return { key: top[0], title: categories[top[0]].title, desc: categories[top[0]].desc };</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function generateCode(len=8){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // без двусмысленных</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let s="";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let i=0;i&lt;len;i++) s += chars[Math.floor(Math.random()*chars.length)];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function createPDF(payload){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const doc = new jsPDF({unit:"mm", format:"a4"});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const pageW = 210;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Header</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFontSize(18);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text(payload.clinic || "Сертификат", pageW/2, 25, {align:"center"});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFontSize(12);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text("Персональный сертификат на услугу", pageW/2, 34, {align:"center"});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Patient and code</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFontSize(11);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text(`Имя: ${payload.name}`, 20, 55);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text(`Дата: ${payload.date}`, 20, 64);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text(`Код сертификата: ${payload.code}`, 20, 72);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Recommendation block</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFontSize(13);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text("Рекомендованная услуга:", 20, 90);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFontSize(12);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text(payload.title, 20, 98);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFontSize(11);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const split = doc.splitTextToSize(payload.desc, 170);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text(split, 20, 106);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Основание</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFontSize(11);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text("Краткое основание (на основании ответов пациента):", 20, 140);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const basis = doc.splitTextToSize(payload.basis, 170);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text(basis, 20, 148);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Comments and signature</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFontSize(11);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text("Комментарий врача:", 20, 185);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const com = doc.splitTextToSize(payload.doctorComment || "-", 20);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text(com, 20, 193);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.setFontSize(10);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doc.text("Условия использования: сертификат действителен 3 месяца с даты выдачи. Для записи позвоните в клинику.", 20, 260);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return doc.output('bloburl');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('submitBtn').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const data = collectAnswers();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const s = score(data);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const top = pickTopCategory(s);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// prepare basis text (короткое объяснение)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const basisParts = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(const k in s){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(s[k] &gt; 0) basisParts.push(`${k}: ${s[k]}`);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const basisText = "Балльная характеристика по направлениям: " + (basisParts.join(", ") || "нет явных проблем");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// show result</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('resultArea').style.display = "block";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('resultTitle').textContent = top.title;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('resultText').textContent = top.desc + " " + (data.q12 ? "Пожелания пациента: "+data.q12 : "");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// prepare payload for PDF</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.currentCertificate = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name: data.name,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>clinic: data.clinic,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>date: new Date().toLocaleDateString('ru-RU'),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>code: generateCode(8),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title: top.title,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>desc: top.desc,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>basis: basisText + ". " + (data.q10 ? "История процедур: "+data.q10 + "." : ""),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>doctorComment: ""</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('downloadCert').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!window.currentCertificate){ alert("Сначала пройдите тест."); return; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const url = createPDF(window.currentCertificate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// скачиваем через временную ссылку</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a.download = `${(window.currentCertificate.name || 'certificate').replace(/\s+/g,'_')}_certificate.pdf`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.body.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>a.remove();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('printCert').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!window.currentCertificate){ alert("Сначала пройдите тест."); return; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// генерируем PDF и открываем в новом окне для печати</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const url = createPDF(window.currentCertificate);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.open(url, '_blank');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1">})();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
